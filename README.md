@@ -36,7 +36,9 @@ La distancia relevada desde la línea de E hasta el frente es de **5,00 m**, por
 
 | Estado actual | Propuesta de frente |
 |---|---|
-| ![Frente existente de la casa desde la calle](referencias/frente-existente.jpg) | ![Propuesta de fachada beige, aberturas blancas y aleros verdes](referencias/fachada-propuesta.jpg) |
+| ![Frente existente de la casa desde la calle](referencias/frente-existente.jpg) | ![Fachada aprobada con reja verde, pared D continua y techo del garaje a una sola agua](referencias/fachada-pared-D-continua.png) |
+
+En la fachada aprobada, la pared **D** continúa detrás del garaje. La cubierta verde nace contra esa pared y baja en una sola pendiente hacia la ventana **T**, del lado de la calle. La imagen muestra el frente en perspectiva con la reja verde.
 
 Las [fotos del acceso y del alero existente](referencias/acceso-y-alero-existentes.jpg) y del [patio visto desde el portón](referencias/patio-y-frente-existentes.jpg) complementan la vista de calle. El [isométrico interior](referencias/isometrico-interior.png) muestra la idea de cocina lineal y barra. Corresponde a una etapa anterior al baño, al garaje y al giro de la mesa.
 
