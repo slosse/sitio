@@ -1,0 +1,217 @@
+<section id="reforma-orbital">
+  <h2>Reforma de la casa en 3D</h2>
+  <div class="viz-controls">
+    <button type="button" class="btn btn-primary" data-view="interior" aria-pressed="true">Interior</button>
+    <button type="button" class="btn" data-view="frente" aria-pressed="false">Frente</button>
+    <button type="button" class="btn" data-view="patio" aria-pressed="false">Patio</button>
+    <button type="button" class="btn" data-view="fondo" aria-pressed="false">Fondo</button>
+    <button type="button" class="btn" data-view="planta" aria-pressed="false">Desde arriba</button>
+    <button type="button" class="btn" data-turn="-1" aria-label="Girar a la izquierda">←</button>
+    <button type="button" class="btn" data-turn="1" aria-label="Girar a la derecha">→</button>
+    <button type="button" class="btn" data-zoom="0.85" aria-label="Alejar">−</button>
+    <button type="button" class="btn" data-zoom="1.18" aria-label="Acercar">+</button>
+    <label class="form-check"><input type="checkbox" class="form-check-input" data-roof> <span class="form-check-label">Mostrar techos</span></label>
+  </div>
+  <canvas role="img" aria-label="Modelo 3D giratorio de la casa, el patio y el garaje" style="display:block;width:100%;aspect-ratio:4/3;touch-action:none;background:var(--muted, #efede7)"></canvas>
+  <p data-error role="alert" hidden>El visor requiere WebGL habilitado en el navegador.</p>
+</section>
+<script>
+(() => {
+  const root = document.getElementById("reforma-orbital");
+  const canvas = root.querySelector("canvas");
+  const roofToggle = root.querySelector("[data-roof]");
+  const gl = canvas.getContext("webgl", {alpha: true, antialias: true});
+  if (!gl) { root.querySelector("[data-error]").hidden = false; return; }
+
+  const shell = [], roofs = [];
+  const colors = {wall:"e9dcc4", cap:"827c71", floor:"d9cbb7", timber:"bd946b", glass:"8fbac2", frame:"f7f4e9", green:"18583e", metal:"a2afb0", sage:"a9c1b1"};
+  function quad(out, points, color, shade = 1) {
+    const channels = [0,2,4].map(i => parseInt(color.slice(i,i+2),16)*shade/255);
+    for (const index of [0,1,2,0,2,3]) out.push(...points[index], ...channels);
+  }
+  function box(x,y,z,w,l,h,color,out = shell) {
+    const vertices = [[x,y,z],[x+w,y,z],[x+w,y+l,z],[x,y+l,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+l,z+h],[x,y+l,z+h]];
+    for (const [face,shade] of [[[0,1,2,3],.72],[[0,1,5,4],.88],[[1,2,6,5],.81],[[2,3,7,6],.93],[[3,0,4,7],.85],[[4,5,6,7],1]]) {
+      quad(out,face.map(i => vertices[i]),color,shade);
+    }
+  }
+  function wall(x,y,w,l,h) { box(x,y,0,w,l,h,colors.wall); box(x,y,h,w,l,.028,colors.cap); }
+  function windowX(x,y,w,sill,h) {
+    box(x,y,sill,w,.04,h,colors.glass);
+    for(const xx of [x,x+w/2,x+w-.035]) box(xx,y-.012,sill,.035,.07,h,colors.frame);
+    for(const z of [sill,sill+h-.038]) box(x,y-.012,z,w,.07,.038,colors.frame);
+  }
+  function windowY(x,y,l,sill,h) {
+    box(x,y,sill,.045,l,h,colors.glass);
+    for(const yy of [y,y+l-.035]) box(x-.012,yy,sill,.07,.035,h,colors.frame);
+    for(const z of [sill,sill+h-.038]) box(x-.012,y,z,.07,l,.038,colors.frame);
+  }
+  function slope(x0,x1,y0,y1,z0,z1,out) {
+    quad(out,[[x0,y0,z0],[x1,y0,z0],[x1,y1,z1],[x0,y1,z1]],colors.green);
+    for(let x=x0+.03;x<x1-.02;x+=.23) {
+      quad(out,[[x,y0,z0+.026],[x+.016,y0,z0+.026],[x+.016,y1,z1+.026],[x,y1,z1+.026]],"2a7956");
+    }
+  }
+
+  box(0,0,-.16,7.05,5.90,.16,colors.floor);
+  box(4.26,5.90,-.16,2.79,5,.16,"cfc5b6");
+  box(0,5.90,-.20,4.26,5,.18,"e2d6bf");
+  for(const [a,b] of [[0,2.06],[2.90,4.14],[6.14,7.05]]) wall(a,0,b-a,.12,2.50);
+  wall(4.14,0,2,.12,1.10);
+  box(4.14,0,2.30,2,.12,.20,colors.wall);
+  windowX(4.14,.06,2,1.10,1.20);
+  wall(0,0,.12,5.90,1.18);
+  wall(0,1.92,2.06,.12,1.08);
+  wall(2.00,0,.12,1.16,1.22);
+  wall(2.00,1.82,.12,.18,1.22);
+  wall(3.00,2.68,.12,3.22,.85);
+  wall(7.05,0,.12,10.90,.55);
+  for(const [a,b] of [[0,.70],[2.25,3]]) wall(a,5.80,b-a,.12,1.62);
+  wall(.70,5.80,1.55,.12,.76);
+  windowX(.70,5.86,1.55,.76,.86);
+  wall(3,5.90,.12,.29,.80);
+  wall(3,6.93,.12,.27,.80);
+  wall(3.12,7.07,.20,.13,.72);
+  wall(4.04,7.07,.22,.13,.72);
+  windowX(3.32,7.14,.72,.40,.58);
+  wall(4.26,5.90,1.89,.12,.82);
+  wall(6.94,5.90,.11,.12,.82);
+  for(const [a,b] of [[5.9,8.55],[9.55,10.9]]) wall(4.26,a,.12,b-a,.70);
+  windowY(4.30,8.55,1,.30,.64);
+  for(const [a,b] of [[4.26,4.65],[6.70,7.05]]) wall(a,10.78,b-a,.12,1.68);
+  wall(4.65,10.78,2.05,.12,.65);
+  windowX(4.65,10.84,2.05,.65,1.03);
+  slope(0,4.26,5.90,7.20,2.53,2.08,shell);
+  for(let x=.13;x<4.26;x+=.55) box(x,7.07,2,.075,.16,.075,colors.timber);
+  slope(4.25,7.17,10.35,10.94,1.95,1.68,shell);
+  slope(0,7.17,0,5.90,2.50,3.06,roofs);
+  slope(4.26,7.17,5.90,10.80,2.81,2.15,roofs);
+  box(0,0,1.18,.12,5.9,1.32,colors.wall,roofs);
+  box(7.05,0,.58,.12,5.9,1.92,colors.wall,roofs);
+  box(7.05,5.90,.58,.12,5,1.54,colors.wall,roofs);
+
+  for(const [a,b] of [[4.01,4.78],[4.78,5.58],[5.58,6.35]]) box(a,.13,.07,b-a-.015,.47,.78,colors.timber);
+  box(4.01,.12,.85,2.34,.49,.05,"ece4d6");
+  box(4.99,.20,.90,.42,.29,.022,"78949d");
+  box(5.18,.20,.92,.04,.05,.18,colors.metal);
+  box(3.36,.13,0,.60,.53,.86,colors.metal);
+  for(const x of [3.46,3.72]) for(const y of [.25,.46]) box(x,y,.86,.12,.12,.018,"384343");
+  box(3.36,.13,1.59,.57,.38,.10,colors.metal);
+  box(3.57,.13,1.69,.17,.18,.65,colors.metal);
+  box(6.36,.13,0,.64,.58,1.90,colors.metal);
+  box(6.39,.14,2.00,.60,.40,.32,colors.timber);
+  box(4.05,1.70,.07,3,.45,.80,colors.timber);
+  box(4.05,1.69,.87,3,.47,.06,"d2a97e");
+  for(const x of [4.22,4.92]) for (const y of [3.17,4.55]) box(x,y,0,.08,.08,.71,colors.timber);
+  box(4.15,3.10,.71,.90,1.60,.07,"d2a97e");
+  for(const [x,y,w,l,backX,backY,backW,backL] of [
+    [3.65,3.29,.50,.45,3.65,3.29,.07,.45],[3.65,4.06,.50,.45,3.65,4.06,.07,.45],
+    [5.05,3.29,.50,.45,5.48,3.29,.07,.45],[5.05,4.06,.50,.45,5.48,4.06,.07,.45],
+    [4.375,2.60,.45,.50,4.375,2.60,.45,.07],[4.375,4.70,.45,.50,4.375,5.13,.45,.07]
+  ]) {
+    for(const a of [x+.035,x+w-.075]) for(const b of [y+.035,y+l-.075]) box(a,b,0,.04,.04,.42,colors.timber);
+    box(x,y,.41,w,l,.065,"dfd0bc");
+    box(backX,backY,.45,backW,backL,.39,"dfd0bc");
+  }
+  box(6.20,2.87,.08,.85,2,.33,colors.sage);
+  box(6.91,2.87,.35,.14,2,.50,colors.sage);
+  for(const y of [2.87,4.73]) box(6.20,y,.38,.70,.14,.31,colors.sage);
+  for(const y of [3.03,3.59,4.15]) box(6.27,y,.41,.60,.53,.08,"c5d6c8");
+  box(.21,3.05,0,1.55,2.03,.35,colors.timber);
+  box(.24,3.10,.35,1.49,1.93,.18,"eee5d2");
+  for(const x of [.24,1.01]) box(x,3.10,.53,.68,.39,.12,"faf1df");
+  box(.18,.15,.03,.72,.76,.12,"e8e2d5");
+  box(1.33,.29,.05,.46,.67,.38,colors.frame);
+  box(1.42,.26,.43,.28,.26,.38,colors.frame);
+
+  function shader(type, source) {
+    const value=gl.createShader(type);
+    gl.shaderSource(value,source);
+    gl.compileShader(value);
+    if (!gl.getShaderParameter(value,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(value));
+    return value;
+  }
+  const program=gl.createProgram();
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,`
+    attribute vec3 position, color;
+    uniform vec3 right, up, toward;
+    uniform float aspect, magnify;
+    varying vec3 paint;
+    void main() {
+      vec3 p=position-vec3(3.58,5.45,0.88);
+      float z=dot(p,toward);
+      float w=1.0-z*0.026;
+      gl_Position=vec4(dot(p,right)*magnify/aspect,dot(p,up)*magnify,-z*0.048,w);
+      paint=color;
+    }`));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`
+    precision mediump float;
+    varying vec3 paint;
+    void main() { gl_FragColor=vec4(paint,1.0); }`));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  gl.enable(gl.DEPTH_TEST);
+  const uniforms=Object.fromEntries(["right","up","toward","aspect","magnify"].map(n=>[n,gl.getUniformLocation(program,n)]));
+  const buffer=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  const data=new Float32Array([...shell,...roofs]);
+  gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+  for(const [name,offset] of [["position",0],["color",12]]) {
+    const index=gl.getAttribLocation(program,name);
+    gl.enableVertexAttribArray(index);
+    gl.vertexAttribPointer(index,3,gl.FLOAT,false,24,offset);
+  }
+  const views={
+    interior:[.90,.67,false], frente:[1.57,.29,true], patio:[2.22,.54,false], fondo:[-1.05,.66,false], planta:[1.57,1.56,false]
+  };
+  let azimuth=views.interior[0], elevation=views.interior[1], zoom=1, drag=null;
+  const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+  function draw() {
+    const bounds=canvas.getBoundingClientRect(), ratio=Math.min(window.devicePixelRatio || 1,2);
+    if(!bounds.width || !bounds.height) return;
+    const width=Math.round(bounds.width*ratio), height=Math.round(bounds.height*ratio);
+    if(canvas.width!==width || canvas.height!==height) { canvas.width=width; canvas.height=height; }
+    gl.viewport(0,0,width,height);
+    gl.clearColor(0,0,0,0);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const c=Math.cos(azimuth), s=Math.sin(azimuth), h=Math.cos(elevation), v=Math.sin(elevation);
+    gl.uniform3f(uniforms.right,s,-c,0);
+    gl.uniform3f(uniforms.up,-c*v,-s*v,h);
+    gl.uniform3f(uniforms.toward,c*h,s*h,v);
+    gl.uniform1f(uniforms.aspect,width/height);
+    gl.uniform1f(uniforms.magnify,Math.min(.15,.185*width/height)*zoom);
+    gl.drawArrays(gl.TRIANGLES,0,(shell.length+(roofToggle.checked?roofs.length:0))/6);
+  }
+  const presets=[...root.querySelectorAll("[data-view]")];
+  const select=(chosen)=>presets.forEach(b=>b.setAttribute("aria-pressed",String(b===chosen)));
+  for(const button of presets) button.addEventListener("click",()=>{
+    const [a,e,visible]=views[button.dataset.view];
+    azimuth=a; elevation=e; roofToggle.checked=visible; zoom=1; select(button); draw();
+  });
+  for(const button of root.querySelectorAll("[data-turn]")) button.addEventListener("click",()=>{
+    azimuth+=Number(button.dataset.turn)*Math.PI/8; select(); draw();
+  });
+  function changeZoom(factor){ zoom=clamp(zoom*factor,.55,2.55); draw(); }
+  for(const button of root.querySelectorAll("[data-zoom]")) button.addEventListener("click",()=>changeZoom(Number(button.dataset.zoom)));
+  roofToggle.addEventListener("change",draw);
+  canvas.addEventListener("pointerdown",event=>{
+    if(event.button!==0 || drag) return;
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove",event=>{
+    if(drag?.id!==event.pointerId) return;
+    azimuth-=(event.clientX-drag.x)*.009;
+    elevation=clamp(elevation+(event.clientY-drag.y)*.009,.10,1.56);
+    drag.x=event.clientX; drag.y=event.clientY;
+    select(); draw();
+  });
+  for(const name of ["pointerup","pointercancel","lostpointercapture"]) canvas.addEventListener(name,event=>{
+    if(drag?.id===event.pointerId) drag=null;
+  });
+  canvas.addEventListener("wheel",event=>{ event.preventDefault(); changeZoom(Math.exp(-clamp(event.deltaY,-150,150)*.002)); },{passive:false});
+  new ResizeObserver(draw).observe(canvas);
+  draw();
+})();
+</script>
