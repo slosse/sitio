@@ -13,6 +13,7 @@ nav label { display: inline-flex; align-items: center; gap: .4rem; padding: .45r
 nav input { width: 1.05rem; height: 1.05rem; accent-color: #205d72; }
 main { max-width: 1760px; margin: auto; position: relative; }
 .plano { position: relative; }
+.modelo-3d { display: block; width: 100%; height: clamp(530px, 65vw, 725px); border: 0; }
 img { display: block; width: 100%; height: auto; }
 [hidden] { display: none; }
 .base[hidden] { display: block; visibility: hidden; }
@@ -43,6 +44,7 @@ img { display: block; width: 100%; height: auto; }
 <img data-layer="electricidad" src="Capas del plano/Referencias Electricidad.png" alt="Referencias de electricidad" hidden>
 <img data-layer="gas" src="Capas del plano/Referencias Gas y artefactos.png" alt="Referencias de gas y artefactos" hidden>
 </aside>
+<iframe class="modelo-3d" src="visor-reforma-3d.html" title="Isométrico 3D interactivo" loading="lazy"></iframe>
 </main>
 <script>
 const boxes = [...document.querySelectorAll('nav input')];

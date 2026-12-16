@@ -1,3 +1,15 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isométrico 3D de la reforma</title>
+<style>
+  body { margin: 0; color: #223340; background: #f8f7f3; font: 16px system-ui, sans-serif; }
+  h2 { margin: 0 0 .7rem; font-size: 1.25rem; }
+  .viz-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-bottom: .7rem; }
+  .viz-controls button { padding: .45rem .65rem; border: 1px solid #73838a; border-radius: .35rem; background: white; color: inherit; font: inherit; cursor: pointer; }
+  .viz-controls button[aria-pressed="true"] { background: #205d72; color: white; }
+  #reforma-orbital canvas { height: clamp(270px, 55vw, 570px); cursor: grab; }
+  #reforma-orbital canvas:active { cursor: grabbing; }
+</style>
 <section id="reforma-orbital">
   <h2>Reforma de la casa en 3D</h2>
   <div class="viz-controls">
@@ -11,8 +23,10 @@
     <button type="button" class="btn" data-zoom="0.85" aria-label="Alejar">−</button>
     <button type="button" class="btn" data-zoom="1.18" aria-label="Acercar">+</button>
     <label class="form-check"><input type="checkbox" class="form-check-input" data-roof> <span class="form-check-label">Mostrar techos</span></label>
+    <label><input type="checkbox" data-installation="electricidad"> Electricidad</label>
+    <label><input type="checkbox" data-installation="gas"> Gas y artefactos</label>
   </div>
-  <canvas role="img" aria-label="Modelo 3D giratorio de la casa, el patio y el garaje" style="display:block;width:100%;aspect-ratio:4/3;touch-action:none;background:var(--muted, #efede7)"></canvas>
+  <canvas role="img" aria-label="Modelo 3D giratorio de la casa, el patio y la Habitación 2" style="display:block;width:100%;aspect-ratio:4/3;touch-action:none;background:var(--muted, #efede7)"></canvas>
   <p data-error role="alert" hidden>El visor requiere WebGL habilitado en el navegador.</p>
 </section>
 <script>
@@ -23,7 +37,7 @@
   const gl = canvas.getContext("webgl", {alpha: true, antialias: true});
   if (!gl) { root.querySelector("[data-error]").hidden = false; return; }
 
-  const shell = [], roofs = [];
+  const shell = [], roofs = [], electricidad = [], gas = [];
   const colors = {wall:"e9dcc4", cap:"827c71", floor:"d9cbb7", timber:"bd946b", glass:"8fbac2", frame:"f7f4e9", green:"18583e", metal:"a2afb0", sage:"a9c1b1"};
   function quad(out, points, color, shade = 1) {
     const channels = [0,2,4].map(i => parseInt(color.slice(i,i+2),16)*shade/255);
@@ -33,6 +47,16 @@
     const vertices = [[x,y,z],[x+w,y,z],[x+w,y+l,z],[x,y+l,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+l,z+h],[x,y+l,z+h]];
     for (const [face,shade] of [[[0,1,2,3],.72],[[0,1,5,4],.88],[[1,2,6,5],.81],[[2,3,7,6],.93],[[3,0,4,7],.85],[[4,5,6,7],1]]) {
       quad(out,face.map(i => vertices[i]),color,shade);
+    }
+  }
+  function oval(x,y,z,rx,ry,height,color) {
+    const segments = 24;
+    for(let i=0;i<segments;i++) {
+      const a=2*Math.PI*i/segments, b=2*Math.PI*(i+1)/segments;
+      const ax=x+rx*Math.cos(a), ay=y+ry*Math.sin(a);
+      const bx=x+rx*Math.cos(b), by=y+ry*Math.sin(b);
+      quad(shell,[[ax,ay,z],[bx,by,z],[bx,by,z+height],[ax,ay,z+height]],color,.86);
+      quad(shell,[[x,y,z+height],[ax,ay,z+height],[bx,by,z+height],[x,y,z+height]],color);
     }
   }
   function wall(x,y,w,l,h) { box(x,y,0,w,l,h,colors.wall); box(x,y,h,w,l,.028,colors.cap); }
@@ -117,12 +141,76 @@
   box(6.91,2.87,.35,.14,2,.50,colors.sage);
   for(const y of [2.87,4.73]) box(6.20,y,.38,.70,.14,.31,colors.sage);
   for(const y of [3.03,3.59,4.15]) box(6.27,y,.41,.60,.53,.08,"c5d6c8");
-  box(.21,3.05,0,1.55,2.03,.35,colors.timber);
-  box(.24,3.10,.35,1.49,1.93,.18,"eee5d2");
-  for(const x of [.24,1.01]) box(x,3.10,.53,.68,.39,.12,"faf1df");
-  box(.18,.15,.03,.72,.76,.12,"e8e2d5");
-  box(1.33,.29,.05,.46,.67,.38,colors.frame);
-  box(1.42,.26,.43,.28,.26,.38,colors.frame);
+  box(.12,3.59,0,2.03,1.55,.35,colors.timber);
+  box(.12,3.59,.35,.09,1.55,.44,colors.timber);
+  box(.22,3.64,.35,1.88,1.45,.18,"eee5d2");
+  for(const y of [3.73,4.42]) box(.27,y,.53,.39,.60,.12,"faf1df");
+  // Bathroom: O is the left wall, N the back and G the wall by the washer.
+  box(.12,.12,.018,.60,1.09,.04,"aecdd0");
+  oval(.41,.63,.059,.045,.045,.008,"547680");
+  wall(.12,1.21,.60,.08,.95); // AE ends flush with the shower and washer.
+  box(.12,1.30,.015,.60,.61,.84,"f6f4ed");
+  box(.722,1.33,.71,.012,.53,.105,"a2afb0");
+  for(let i=0;i<32;i++) {
+    const a=2*Math.PI*i/32, b=2*Math.PI*(i+1)/32;
+    quad(shell,[[.737,1.60,.43],[.737,1.60+.19*Math.cos(a),.43+.19*Math.sin(a)],
+      [.737,1.60+.19*Math.cos(b),.43+.19*Math.sin(b)],[.737,1.60,.43]],"6f919e");
+  }
+  box(1.02,1.60,.08,.40,.31,.70,colors.timber);
+  box(.99,1.57,.78,.46,.34,.06,colors.frame);
+  oval(1.22,1.73,.84,.15,.10,.009,"9eb9be");
+  for(const x of [1.10,1.66]) {
+    oval(x,.43,.02,.16,.24,.36,colors.frame);
+    oval(x,.43,.381,.103,.155,.012,"9eb9be");
+  }
+  box(1.50,.15,.36,.32,.15,.37,colors.frame);
+
+  // Front boundary: pillar, vehicle gate, fixed fence and pedestrian gate.
+  box(-1.20,0,-.19,1.20,10.90,.17,"e2d6bf");
+  wall(-1.20,0,.12,10.90,1.10);
+  box(-1.20,10.50,0,.40,.40,1.70,"d3aa72");
+  for(const [a,b] of [[-.80,2.20],[2.20,3.36],[3.36,4.26]]) {
+    for(const z of [.12,1.42]) box(a,10.84,z,b-a,.045,.045,colors.green);
+    for(let x=a;x<b-.04;x+=.14) box(x,10.85,.14,.028,.028,1.28,colors.green);
+    box(b-.044,10.83,0,.044,.065,1.50,colors.green);
+  }
+
+  // Positions follow the installation layers, using the same plan origin as the walls.
+  function planPoint([x,y], offset) { return [(2*x-165)/105,(2*y-offset-150)/105]; }
+  function route(points, offset, color, layer, z, dashed=false) {
+    for(let i=1;i<points.length;i++) {
+      const [x,y]=planPoint(points[i-1],offset), [endX,endY]=planPoint(points[i],offset);
+      const length=Math.hypot(endX-x,endY);
+      const nx=-(endY-y)/length*.022, ny=(endX-x)/length*.022;
+      const step=dashed ? .22 : length;
+      for(let a=0;a<length;a+=step) {
+        const b=Math.min(a+(dashed ? .13 : length),length);
+        const ax=x+(endX-x)*a/length, ay=y+(endY-y)*a/length;
+        const bx=x+(endX-x)*b/length, by=y+(endY-y)*b/length;
+        quad(layer,[[ax+nx,ay+ny,z],[ax-nx,ay-ny,z],[bx-nx,by-ny,z],[bx+nx,by+ny,z]],color);
+      }
+    }
+  }
+  function points(positions, offset, color, layer, z, size=.13) {
+    for(const point of positions) {
+      const [x,y]=planPoint(point,offset);
+      box(x-size/2,y-size/2,z,size,size,.055,color,layer);
+    }
+  }
+  route([[23,665],[23,425],[239,425],[239,414]],72,"aa4b32",electricidad,.10,true);
+  points([[28,689],[190,175],[275,139],[310,135],[391,135],[407,127],[448,136],
+    [252,183],[95,252],[100,348],[222,344],[259,271],[426,277],[421,365],
+    [427,476],[325,556],[432,622]],72,"176789",electricidad,1.03);
+  points([[132,153],[201,160],[250,160],[389,168],[226,230],[138,247],[142,343],
+    [342,250],[341,357],[259,384],[413,410],[434,435],[245,470],[162,484],
+    [390,493],[390,585],[274,675]],72,"28715b",electricidad,1.03);
+  points([[30,672],[196,678],[109,129],[277,129],[369,414]],72,"aa4b32",electricidad,1.10,.19);
+
+  route([[56,678],[56,99],[443,99],[443,118]],64,"ab5124",gas,.17);
+  route([[273,99],[273,118]],64,"ab5124",gas,.17);
+  route([[56,399],[90,399]],64,"ab5124",gas,.17,true);
+  route([[56,492],[276,492],[276,482]],64,"ab5124",gas,.17,true);
+  points([[56,678],[90,399],[273,118],[443,118],[276,482]],64,"ab5124",gas,1.15,.21);
 
   function shader(type, source) {
     const value=gl.createShader(type);
@@ -138,7 +226,7 @@
     uniform float aspect, magnify;
     varying vec3 paint;
     void main() {
-      vec3 p=position-vec3(3.58,5.45,0.88);
+      vec3 p=position-vec3(3.16,5.45,0.88);
       float z=dot(p,toward);
       float w=1.0-z*0.026;
       gl_Position=vec4(dot(p,right)*magnify/aspect,dot(p,up)*magnify,-z*0.048,w);
@@ -155,7 +243,7 @@
   const uniforms=Object.fromEntries(["right","up","toward","aspect","magnify"].map(n=>[n,gl.getUniformLocation(program,n)]));
   const buffer=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-  const data=new Float32Array([...shell,...roofs]);
+  const data=new Float32Array([...shell,...roofs,...electricidad,...gas]);
   gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
   for(const [name,offset] of [["position",0],["color",12]]) {
     const index=gl.getAttribLocation(program,name);
@@ -182,7 +270,13 @@
     gl.uniform1f(uniforms.aspect,width/height);
     gl.uniform1f(uniforms.magnify,Math.min(.15,.185*width/height)*zoom);
     gl.drawArrays(gl.TRIANGLES,0,(shell.length+(roofToggle.checked?roofs.length:0))/6);
+    let start=(shell.length+roofs.length)/6;
+    for(const [index,vertices] of [electricidad,gas].entries()) {
+      if(installations[index].checked) gl.drawArrays(gl.TRIANGLES,start,vertices.length/6);
+      start+=vertices.length/6;
+    }
   }
+  const installations=[...root.querySelectorAll("[data-installation]")];
   const presets=[...root.querySelectorAll("[data-view]")];
   const select=(chosen)=>presets.forEach(b=>b.setAttribute("aria-pressed",String(b===chosen)));
   for(const button of presets) button.addEventListener("click",()=>{
@@ -195,6 +289,7 @@
   function changeZoom(factor){ zoom=clamp(zoom*factor,.55,2.55); draw(); }
   for(const button of root.querySelectorAll("[data-zoom]")) button.addEventListener("click",()=>changeZoom(Number(button.dataset.zoom)));
   roofToggle.addEventListener("change",draw);
+  installations.forEach(input=>input.addEventListener("change",draw));
   canvas.addEventListener("pointerdown",event=>{
     if(event.button!==0 || drag) return;
     drag={id:event.pointerId,x:event.clientX,y:event.clientY};
