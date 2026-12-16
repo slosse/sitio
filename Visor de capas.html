@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos de la reforma</title>
+<style>
+body { margin: 0; font: 16px system-ui, sans-serif; color: #223340; background: #f8f7f3; }
+header { padding: 1rem; background: white; border-bottom: 1px solid #d8e0e3; }
+h1 { margin: 0 0 .7rem; font-size: 1.4rem; }
+h2 { margin: .65rem 0 0; font-size: 1rem; line-height: 1.5; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+nav label { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .65rem; cursor: pointer; }
+nav input { width: 1.05rem; height: 1.05rem; accent-color: #205d72; }
+main { max-width: 1760px; margin: auto; position: relative; }
+.plano { position: relative; }
+img { display: block; width: 100%; height: auto; }
+[hidden] { display: none; }
+.base[hidden] { display: block; visibility: hidden; }
+.capa { position: absolute; inset: 0; }
+.referencias { position: absolute; top: 8%; left: 67%; right: 1%; display: flex; flex-direction: column; gap: .5rem; }
+.referencias img { width: min(100%, 396px); }
+.referencias.todas img { width: min(100%, 345px); }
+</style>
+<header>
+<h1>Planos de la reforma</h1>
+<nav aria-label="Vistas del plano">
+<label><input type="checkbox" value="basico" checked> Plano básico</label>
+<label><input type="checkbox" value="electricidad"> Electricidad</label>
+<label><input type="checkbox" value="gas"> Gas y artefactos</label>
+<label><input type="checkbox" value="muebles"> Muebles</label>
+<label><input type="checkbox" value="todos"> Todos</label>
+</nav>
+<h2 id="titulo" aria-live="polite">Plano básico</h2>
+</header>
+<main>
+<div class="plano">
+<img class="base" data-layer="basico" src="Capas del plano/Basico.png" width="1760" height="1420" alt="Plano básico de la vivienda">
+<img class="capa" data-layer="muebles" src="Capas del plano/Muebles.png" alt="Mesa, sillas y sillón" hidden>
+<img class="capa" data-layer="gas" src="Capas del plano/Gas y artefactos.png" alt="Recorrido preliminar de gas y ubicación de artefactos" hidden>
+<img class="capa" data-layer="electricidad" src="Capas del plano/Electricidad.png" alt="Puntos y recorridos preliminares de electricidad" hidden>
+</div>
+<aside class="referencias" aria-label="Referencias de las instalaciones">
+<img data-layer="electricidad" src="Capas del plano/Referencias Electricidad.png" alt="Referencias de electricidad" hidden>
+<img data-layer="gas" src="Capas del plano/Referencias Gas y artefactos.png" alt="Referencias de gas y artefactos" hidden>
+</aside>
+</main>
+<script>
+const boxes = [...document.querySelectorAll('nav input')];
+const all = boxes.pop();
+const layers = document.querySelectorAll('[data-layer]');
+function render() {
+  const selected = boxes.filter(box => box.checked);
+  const active = new Set(selected.map(box => box.value));
+  all.checked = selected.length === boxes.length;
+  all.indeterminate = selected.length > 1 && !all.checked;
+  layers.forEach(layer => { layer.hidden = !active.has(layer.dataset.layer); });
+  document.querySelector('.referencias').classList.toggle('todas', active.has('electricidad') && active.has('gas'));
+  document.getElementById('titulo').textContent = all.checked ? 'Todos' :
+    selected.map(box => box.parentElement.textContent.trim()).join(' · ') || 'Sin capas visibles';
+}
+all.addEventListener('change', () => {
+  boxes.forEach(box => { box.checked = all.checked; });
+  render();
+});
+boxes.forEach(box => box.addEventListener('change', render));
+render();
+</script>
+</html>

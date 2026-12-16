@@ -6,7 +6,11 @@ La reforma se concentra en el cuerpo de atrás de la casa. El proyecto reúne la
 
 ## Croquis actualizado
 
-![Plano vigente con cocina lineal, mesa girada para seis, sillón sobre C, baño, garaje y alero](Plano%20con%20mesa%20girada%20y%20sillon%20sobre%20C.png)
+![Plano vigente con cocina lineal, comedor, baño, Habitaciones 1 y 2, alero y pilar eléctrico](Plano%20con%20pilar%20electrico%20en%20AD%20y%20AC.png)
+
+La habitación izquierda se identifica como **Habitación 1** y el ambiente P, antes identificado como garaje, como **Habitación 2**.
+
+La pared lateral **AD** queda **1,20 m a la izquierda de la alineación de F** y se extiende desde la línea **AC** hasta la altura de **N**. El pilar eléctrico de **40 × 40 cm** se ubica hacia adentro del lote, en el cruce de **AD y AC**, donde baja la conexión desde el poste. Desde el borde del pilar hacia **P1**, sobre **AC**, el frente se reparte en **3,00 m de paso libre para el portón vehicular**, **1,16 m de reja fija** y **0,90 m para la puerta peatonal de reja**, junto a P1.
 
 El plano incluye el baño de contorno provisional junto a **H**, el garaje de **5,00 × 2,79 m** y el alero de **4,26 × 1,30 m** con un desnivel de **0,45 m**. La prolongación de **I** lleva la puerta **U**. En **Q** está la ventana **AA**. Entre I y P1 queda la arcada de **1,26 m**, y **D** mide **2,79 m** de C a P1, con una puerta cerca de P2. Hay ventanas en **P1** y **T**.
 
@@ -104,6 +108,20 @@ La partida de la ventana del fondo conserva el importe de referencia de una corr
 2. **Definir los trabajos de albañilería e instalaciones.** Verificar en obra el soporte de la arcada, los cambios de nivel en las puertas y la posición de gas, agua y desagüe antes de fabricar la mesada. La ubicación de la estufa sigue pendiente. C y D se descartan para la salida de tiro balanceado.
 3. **Ejecutar el piso y adaptar las aberturas.** Hacer relleno, contrapiso, carpeta y cerámico. Usar el nivel terminado para fijar umbrales, altura de mesada y antepecho de la ventana.
 4. **Tomar las medidas finales de muebles y cotizar la fachada.** Confirmar las holguras de la Morelli y la heladera, y ajustar los módulos al vano real. Preparar una cotización propia para el frente y para cualquier trabajo nuevo en el baño, el garaje o el alero.
+
+## Instalación eléctrica
+
+La opción A para el suministro monofásico de Edesur en Lanús ubica el tablero principal junto al medidor en el pilar y el seccional **Q** en el extremo de la pared **I** junto al acceso. La [planta eléctrica de la vivienda](Planta%20electrica%20vivienda%20opcion%20A.png) muestra la jabalina y el recorrido del alimentador con su PE por **AD**, siguiendo luego la alineación **X–E** hasta **I**. Los 10 m son una previsión que se debe confirmar al medir ese recorrido. El [unifilar vigente de la opción A](Unifilar%20vivienda%20opcion%20A.png) recoge el reparto de protecciones acordado.
+
+En el pilar se prevé una térmica general bipolar de **40 A** y un diferencial general selectivo **tipo S de 40 A / 300 mA**. El portón sale del pilar con térmica de **16 A** y diferencial propio de **40 A / 30 mA**. En el seccional van dos diferenciales de **40 A / 30 mA**. Uno alimenta **C1 a C5** y el otro queda dedicado al aire acondicionado **C9**, sobre **D**.
+
+Para los **10 m** de alimentador entre tableros se adopta **cobre de 10 mm² para fase y neutro**. A **220 V y 40 A**, la caída estimada es de **1,8 V (0,82 %)**. Quedan por verificar la sección del conductor de protección, la aptitud del cable para el tendido aéreo y su corriente admisible en el montaje real.
+
+La **jabalina junto al pilar** conecta a la barra de tierra del tablero principal. Desde esa barra salen el **PE del portón** y el **PE del alimentador** hasta la barra de tierra del seccional. Desde la barra interior salen los PE de **C1 a C5** y **C9**. El PE va directo entre barras, y cada grupo diferencial conserva su propio neutro de salida, separado de tierra.
+
+El alimentador podrá llevar el PE integrado si el modelo viene con un conductor **verde/amarillo** apto para esa función. La ficha del Sintenax Valio tripolar consultada lista conductores marrón, negro y rojo. Si el cable elegido carece de un PE identificado, se prevé un conductor de protección separado que acompañe al alimentador. [Ficha Sintenax Valio](https://ar.prysmian.com/sites/ar.prysmian.com/files/media/documents/PRY2020_Sintenax_Valio.pdf#page=2)
+
+El horno de **2.500 W** tiene ramal exclusivo. El lavarropas y la toma auxiliar del baño comparten un ramal de **16 A previsto**, y las tomas de mesada quedan separadas del horno. El **C9 de 25 A** figura como referencia REBT y los **20 A indicados para el aire** se verifican con el manual del equipo. El diferencial general de **300 mA**, la selectividad, la puesta a tierra TT, la capacidad del suministro y la protección del alimentador deben validarse antes de ejecutar.
 
 ## Referencias de precios
 
