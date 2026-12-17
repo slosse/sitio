@@ -13,7 +13,6 @@ nav label { display: inline-flex; align-items: center; gap: .4rem; padding: .45r
 nav input { width: 1.05rem; height: 1.05rem; accent-color: #205d72; }
 main { max-width: 1760px; margin: auto; position: relative; }
 .plano { position: relative; }
-.modelo-3d { display: block; width: 100%; height: clamp(530px, 65vw, 725px); border: 0; }
 img { display: block; width: 100%; height: auto; }
 [hidden] { display: none; }
 .base[hidden] { display: block; visibility: hidden; }
@@ -21,10 +20,19 @@ img { display: block; width: 100%; height: auto; }
 .referencias { position: absolute; top: 8%; left: 67%; right: 1%; display: flex; flex-direction: column; gap: .5rem; }
 .referencias img { width: min(100%, 396px); }
 .referencias.todas img { width: min(100%, 345px); }
+.solapas { display: flex; gap: .4rem; margin-bottom: .65rem; }
+.solapas button { font: inherit; padding: .45rem .85rem; border: 1px solid #73838a; border-radius: .35rem; background: white; color: #223340; cursor: pointer; }
+.solapas button[aria-selected="true"] { background: #205d72; color: white; }
+.modelo-3d { display: block; border: 0; width: 100%; height: max(470px, calc(100dvh - 110px)); }
 </style>
 <header>
 <h1>Planos de la reforma</h1>
-<nav aria-label="Vistas del plano">
+<div class="solapas" role="tablist" aria-label="Vistas de la reforma">
+  <button type="button" id="solapa-plano" role="tab" aria-controls="panel-plano" aria-selected="true">Plano</button>
+  <button type="button" id="solapa-isometrico" role="tab" aria-controls="panel-isometrico" aria-selected="false" tabindex="-1">Isométrico</button>
+</div>
+<div id="controles-plano">
+<nav aria-label="Capas del plano">
 <label><input type="checkbox" value="basico" checked> Plano básico</label>
 <label><input type="checkbox" value="electricidad"> Electricidad</label>
 <label><input type="checkbox" value="gas"> Gas y artefactos</label>
@@ -32,8 +40,10 @@ img { display: block; width: 100%; height: auto; }
 <label><input type="checkbox" value="todos"> Todos</label>
 </nav>
 <h2 id="titulo" aria-live="polite">Plano básico</h2>
+</div>
 </header>
 <main>
+<div id="panel-plano" role="tabpanel" aria-labelledby="solapa-plano">
 <div class="plano">
 <img class="base" data-layer="basico" src="Capas del plano/Basico.png" width="1760" height="1420" alt="Plano básico de la vivienda">
 <img class="capa" data-layer="muebles" src="Capas del plano/Muebles.png" alt="Mesa, sillas y sillón" hidden>
@@ -44,9 +54,32 @@ img { display: block; width: 100%; height: auto; }
 <img data-layer="electricidad" src="Capas del plano/Referencias Electricidad.png" alt="Referencias de electricidad" hidden>
 <img data-layer="gas" src="Capas del plano/Referencias Gas y artefactos.png" alt="Referencias de gas y artefactos" hidden>
 </aside>
-<iframe class="modelo-3d" src="visor-reforma-3d.html" title="Isométrico 3D interactivo" loading="lazy"></iframe>
+</div>
+<div id="panel-isometrico" role="tabpanel" aria-labelledby="solapa-isometrico" hidden>
+  <iframe class="modelo-3d" src="visor-reforma-3d.html" title="Isométrico 3D interactivo" loading="lazy"></iframe>
+</div>
 </main>
 <script>
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function selectTab(selected) {
+  for (const tab of tabs) {
+    const active = tab === selected;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+  }
+  document.getElementById("controles-plano").hidden = selected !== tabs[0];
+}
+for (const tab of tabs) {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? tabs[0] : event.key === "End" ? tabs.at(-1) : tabs.find(item => item !== tab);
+    selectTab(next);
+    next.focus();
+  });
+}
 const boxes = [...document.querySelectorAll('nav input')];
 const all = boxes.pop();
 const layers = document.querySelectorAll('[data-layer]');
