@@ -203,15 +203,46 @@
   box(3.57,.13,1.69,.17,.18,.65,colors.metal);
   box(6.36,.13,0,.64,.58,1.90,colors.metal);
   box(6.39,.14,2.00,.60,.40,.32,colors.timber);
-  box(4.05,1.70,.07,3,.45,.80,colors.timber);
-  for(let i=0;i<4;i++) {
-    const x=4.05+i*.75;
+  box(4.05,1.70,.07,2.40,.45,.80,colors.timber);
+  box(4.05,1.60,.87,2.40,.65,.06,"d2a97e");
+  for(let i=0;i<3;i++) {
+    const x=4.05+i*.80;
     for(const z of [.105,.355,.605]) {
-      box(x+.009,1.687,z,.732,.014,.235,"d6b18a");
-      box(x+.29,1.679,z+.177,.17,.009,.016,"786953");
+      box(x+.009,1.687,z,.782,.014,.235,"d6b18a");
+      box(x+.31,1.679,z+.177,.17,.009,.016,"786953");
     }
+    const cabinetFront=1.82, cabinetBack=2.15;
+    const cabinetTop=mainRoofHeight(cabinetFront);
+    const cabinetBackTop=mainRoofHeight(cabinetBack);
+    box(x+.005,cabinetFront,2.02,.79,.33,cabinetTop-2.02,colors.timber);
+    for(const side of [x+.005,x+.795]) {
+      quad(shell,[[side,cabinetFront,cabinetTop],[side,cabinetBack,cabinetTop],
+        [side,cabinetBack,cabinetBackTop],[side,cabinetFront,cabinetTop]],colors.timber);
+    }
+    box(x+.012,1.801,2.03,.776,.019,cabinetTop-2.04,"d6b18a");
+    box(x+.33,1.793,2.11,.14,.01,.018,"786953");
   }
-  box(4.05,1.60,.87,3,.65,.06,"d2a97e");
+  const towerFront=1.625, towerBack=2.225;
+  const towerHeight=mainRoofHeight(towerFront);
+  const towerDepth=towerBack-towerFront;
+  for(const x of [6.45,7.032]) box(x,towerFront,.09,.018,towerDepth,towerHeight-.09,"bd946b");
+  box(6.468,towerBack-.018,.09,.564,.018,towerHeight-.09,"bd946b");
+  for(const [z,height] of [[.09,.51],[.60,.62],[1.22,.032],[1.82,.45],[2.27,towerHeight-2.27]]) {
+    box(6.468,towerFront,z,.564,towerDepth-.018,height,"bd946b");
+  }
+  box(4.05,1.74,0,2.40,.37,.09,"9b8167");
+  box(6.45,1.74,0,.60,towerBack-1.74,.09,"9b8167");
+  quad(shell,[[6.45,towerFront,towerHeight],[6.45,towerBack,towerHeight],
+    [6.45,towerBack,mainRoofHeight(towerBack)],[6.45,towerFront,towerHeight]],"bd946b");
+  for(const z of [.105,.355]) {
+    box(6.46,towerFront-.014,z,.58,.015,.23,"d6b18a");
+    box(6.66,towerFront-.025,z+.16,.18,.012,.02,"786953");
+  }
+  for(const [z,height] of [[.60,.59],[1.86,.40]]) {
+    box(6.47,towerFront-.018,z,.56,.02,height,"a2afb0");
+    box(6.50,towerFront-.023,z+.08,.50,.007,height-.14,"384d55");
+    box(6.55,towerFront-.04,z+height-.065,.40,.02,.025,"dce3e4");
+  }
   for(const x of [4.22,4.92]) for (const y of [3.17,4.55]) box(x,y,0,.08,.08,.71,colors.timber);
   box(4.15,3.10,.71,.90,1.60,.07,"d2a97e");
   for(const [x,y,w,l,backX,backY,backW,backL] of [

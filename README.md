@@ -26,7 +26,7 @@ Las alturas del corte parten del **piso terminado**. La mesada y el borde inferi
 | Puerta A | El corte abarca 94 cm en el tramo H–I. La cota de 68 cm se toma desde H hasta el canto de la puerta. |
 | Mesada | 60 cm de profundidad y 90 cm de altura desde el piso terminado. |
 | Ventana de cocina | 2,00 × 1,00 m, con el borde inferior al ras de la mesada, a 0,90 m del piso terminado. |
-| Barra | 3,00 m de largo. Tapa de 65 cm de profundidad sobre un cuerpo de 45 cm, con 10 cm de voladizo por lado. Cuatro módulos de cajones de 75 cm, con apertura hacia la cocina. Paso acotado entre barra y mesada de 1,00 m. |
+| Barra | 3,00 m de largo. Tapa de 65 cm de profundidad sobre un cuerpo de 45 cm, con 10 cm de voladizo por lado. Torre de 60 cm contra C, hasta el techo, con horno eléctrico y microondas orientados hacia la cocina. En los 2,40 m restantes van tres módulos de cajones de 80 cm y la alacena alta hasta el techo. Paso acotado entre barra y mesada de 1,00 m. |
 | Habitación 1 | Cama con cabecera sobre F. |
 | Habitación 2 | 5,00 × 2,79 m. Techo a 3,15 m al fondo y 2,50 m al frente. Ventana T retranqueada 60 cm, con cantero delante. |
 | Pisos | Porcelanato en Habitación 1, cocina, comedor y el paso de la puerta A. El formato de 60 × 60 cm y el tono claro del visor son de referencia. |
