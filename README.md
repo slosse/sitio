@@ -9,7 +9,7 @@ El [Visor de capas](Visor%20de%20capas.html) es la referencia vigente del proyec
 
 ## Plano principal
 
-![Plano principal de la reforma con cotas, habitaciones y aberturas](Capas%20del%20plano/Basico.png)
+[![Plano principal de la reforma con cotas, habitaciones y aberturas](Plano%20principal%20para%20obra.png)](Plano%20principal%20para%20obra.png)
 
 ## Frente de la cocina
 
@@ -77,4 +77,4 @@ En el corte de cocina se ve la bajada entre la ventana y la heladera y la ubicac
 
 ## Cómo mantener el proyecto
 
-Aplicar cada cambio en el plano y el isométrico. Si afecta un corte o un frente, actualizar también ese dibujo. Verificar que en ambas solapas coincidan las medidas, ubicaciones y orientaciones. En las cotas de altura, usar líneas auxiliares punteadas hasta las caras o niveles que se miden.
+Aplicar cada cambio en el plano y el isométrico. Si cambia el plano básico, actualizar también el recorte del README a partir de esa misma capa. Si afecta un corte o un frente, actualizar también ese dibujo. Verificar que en ambas solapas coincidan las medidas, ubicaciones y orientaciones. En las cotas de altura, usar líneas auxiliares punteadas hasta las caras o niveles que se miden.
