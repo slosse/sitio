@@ -4,6 +4,10 @@ La superficie tomada para el presupuesto de la obra interior es de **37,64 m²**
 
 La reforma se concentra en el cuerpo de atrás de la casa. El proyecto reúne la cocina lineal, el comedor, la habitación, el baño y su relación con el patio, el alero y el garaje. El presupuesto corresponde al alcance interior detallado más abajo. El frente, el garaje, el baño y el alero se documentan como parte del conjunto y requieren su propia definición si hay que intervenirlos.
 
+## Actualización del plano y del isométrico
+
+Cada cambio de medidas, paredes, aberturas, instalaciones o mobiliario se aplica en el plano 2D y en el isométrico 3D. Antes de darlo por terminado, verificar en ambas solapas del visor que coincidan las medidas, la ubicación y la orientación. Las cotas del plano deben indicar el tramo al que corresponden. En planos y cortes, usar líneas auxiliares punteadas para vincular las cotas de altura con las caras o niveles medidos.
+
 ## Croquis actualizado
 
 ![Plano vigente con cocina lineal, comedor, baño, Habitaciones 1 y 2, alero y pilar eléctrico](Plano%20con%20pilar%20electrico%20en%20AD%20y%20AC.png)
@@ -22,7 +26,7 @@ El comedor mide **4,05 × 3,75 m**. Con la mesa girada y el sillón de **2,00 ×
 |---|---|
 | A | Puerta de entrada. Su canto queda a 68 cm de H |
 | H, cerca de G | Puerta del baño |
-| B | Ventana propuesta sobre la pileta, de 2,00 × 1,20 m |
+| B | Ventana sobre la pileta, de 2,00 × 1,00 m |
 | E | Ventana izquierda vista desde la calle |
 | I a P1 | Arcada abierta de 1,26 m hacia el paso cubierto |
 | Prolongación de I | Puerta U al patio, sobre el tramo nuevo de 1,30 m |
@@ -40,7 +44,7 @@ La distancia relevada desde la línea de E hasta el frente es de **5,00 m**, por
 
 | Estado actual | Propuesta de frente |
 |---|---|
-| ![Frente existente de la casa desde la calle](referencias/frente-existente.jpg) | ![Fachada aprobada con reja verde, pared D continua y techo del garaje a una sola agua](referencias/fachada-pared-D-continua.png) |
+| ![Frente existente de la casa desde la calle](referencias/frente-existente.jpg) | ![Perspectiva esquemática de la fachada obtenida del modelo 3D del plano](referencias/fachada-perspectiva-desde-el-plano.png) |
 
 En la fachada aprobada, la pared **D** continúa detrás del garaje. La cubierta verde nace contra esa pared y baja en una sola pendiente hacia la ventana **T**, del lado de la calle. La imagen muestra el frente en perspectiva con la reja verde.
 
@@ -75,13 +79,17 @@ Con la altura interior terminada de **2,50 m al fondo**, se estiman **2,78 m a m
 
 ## Vista frontal de la cocina
 
-![Vista frontal de referencia con mesada, pileta, campana, heladera y alacenas](Vista%20frontal%20cocina%20del%20fondo.png)
+![Corte frontal acotado desde la puerta A hasta la heladera, con la ventana y los tomacorrientes](Corte%20frontal%20de%20la%20cocina.png)
 
-La vista frontal muestra la composición de la cocina. Para los anchos actuales de los equipos y módulos, usar las cotas del plano vigente y las medidas de abajo.
+El corte cubre **4,99 m** en total: **0,94 m** del tramo de la puerta A y **4,05 m** de cocina. De izquierda a derecha, los módulos miden **30 cm de mesada, 65 cm para la cocina, 80 cm de mesada, 80 cm para la pileta, 80 cm de mesada y 70 cm para la heladera**.
 
-Desde la pared H al borde izquierdo de la Morelli hay **1,30 m**: **0,68 m** de H al canto de la puerta y **0,62 m** del canto al borde de la cocina. Estos 0,62 m incluyen **0,26 m** hasta la línea de I y **0,36 m libres** después de I. De izquierda a derecha, dentro de los **4,05 m** quedan **36 cm libres**, **65 cm para la Morelli Country 600** (equipo de 60 cm), **77 cm de mesada**, **80 cm para la pileta**, **77 cm de mesada** y **70 cm para la heladera**. La mesada continua mide **2,34 × 0,60 m** y queda a **0,90 m** de altura. Los dos muebles de 77 cm requieren adaptación o fabricación a medida. La reserva de 65 cm deja 5 cm previstos junto a la mesada. Antes de fijar los muebles, el gasista debe confirmar las holguras laterales y traseras y la altura de la campana con el manual de la versión elegida. Sobre la heladera se prevé una alacena según el espacio de ventilación del equipo.
+La mesada tiene **0,60 m de profundidad** y queda a **0,90 m del piso terminado**. La ventana corrediza de **2,00 × 1,00 m** arranca a esa misma altura y termina a **1,90 m**. El techo al fondo queda a **2,50 m**.
 
-La ventana corrediza propuesta mide **2,00 × 1,20 m**. Con el borde inferior a **1,10 m del piso terminado**, el borde superior queda a **2,30 m**, unos **20 cm por debajo del techo** en el fondo. La medida se debe confirmar con el vano y el dintel existentes.
+La bajada eléctrica pasa entre la ventana y la heladera. El corte muestra los dos tomas de mesada, el del extractor y el de la heladera, este último a **1,10 m** como referencia.
+
+## Pisos
+
+Habitación 1, cocina, comedor y el paso entre H e I junto a la puerta A llevan el mismo porcelanato. El plano y el isométrico muestran una referencia mate clara de 60 × 60 cm. Modelo y tono definitivos por elegir.
 
 ## Presupuesto con el techo existente
 
@@ -100,7 +108,7 @@ El cálculo supone que el techo se puede conservar en su estado actual. En ese e
 
 Para subir el piso terminado **30 cm**, se prevén **13 cm** de contrapiso, carpeta y cerámico, más **17 cm** de relleno. Sobre **37,64 m²**, eso equivale a **6,4 m³ de relleno compactado**, suponiendo que el piso existente está apoyado sobre terreno y se puede conservar.
 
-La partida de la ventana del fondo conserva el importe de referencia de una corrediza de aluminio de **2,00 × 1,50 m** con vidrio simple. El presupuesto se ajustará cuando se cotice la medida propuesta de **2,00 × 1,20 m**. Se prevé reutilizar las dos puertas y la ventana de la habitación izquierda. La mesada, la barra, los muebles de cocina y los posibles refuerzos de dinteles se cotizan aparte.
+La partida de la ventana del fondo conserva el importe de referencia de una corrediza de aluminio de **2,00 × 1,50 m** con vidrio simple. El presupuesto se ajustará cuando se cotice la medida de **2,00 × 1,00 m**. Se prevé reutilizar las dos puertas y la ventana de la habitación izquierda. La mesada, la barra, los muebles de cocina y los posibles refuerzos de dinteles se cotizan aparte.
 
 ## Secuencia de obra y medidas pendientes
 

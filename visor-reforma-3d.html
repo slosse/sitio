@@ -23,6 +23,8 @@
     <button type="button" class="btn" data-turn="1" aria-label="Girar a la derecha">→</button>
     <button type="button" class="btn" data-zoom="0.85" aria-label="Alejar">−</button>
     <button type="button" class="btn" data-zoom="1.18" aria-label="Acercar">+</button>
+    <button type="button" class="btn" data-fit>Encuadrar</button>
+    <button type="button" class="btn" data-pan aria-pressed="false">Desplazar</button>
     <label class="form-check"><input type="checkbox" class="form-check-input" data-roof> <span class="form-check-label">Mostrar techos</span></label>
     <label><input type="checkbox" data-installation="electricidad"> Electricidad</label>
     <label><input type="checkbox" data-installation="gas"> Gas y artefactos</label>
@@ -79,6 +81,13 @@
   }
 
   box(0,0,-.16,7.05,5.90,.16,colors.floor);
+  // Shared matte porcelain finish in H1, kitchen and dining room.
+  for(const [x0,y0,x1,y1] of [[.12,2.04,3,5.80],[2.12,.12,3.12,2.04],[3.12,.12,7.05,5.90]]) {
+    box(x0,y0,0,x1-x0,y1-y0,.005,"c6c2ba");
+    for(let x=x0;x<x1;x+=.60) for(let y=y0;y<y1;y+=.60) {
+      box(x,y,.005,Math.min(.594,x1-x),Math.min(.594,y1-y),.004,"e3dfd5");
+    }
+  }
   box(4.26,5.90,-.16,2.79,5,.16,"cfc5b6");
   box(0,5.90,-.20,4.26,5,.18,"e2d6bf");
   for(const [a,b] of [[0,2.06],[2.90,4.14],[6.14,7.05]]) wall(a,0,b-a,.12,2.50);
@@ -87,9 +96,9 @@
   for(const x of [2.06,2.865]) box(x,.013,0,.035,.094,2.10,colors.frame);
   box(2.06,.013,2.06,.84,.094,.04,colors.frame);
   box(2.79,.016,.96,.051,.098,.035,colors.metal);
-  wall(4.14,0,2,.12,1.10);
-  box(4.14,0,2.30,2,.12,.20,colors.wall);
-  windowX(4.14,.06,2,1.10,1.20);
+  wall(4.14,0,2,.12,.90);
+  box(4.14,0,1.90,2,.12,.60,colors.wall);
+  windowX(4.14,.06,2,.90,1.00);
   wall(0,0,.12,5.90,1.18);
   wall(0,1.92,2.06,.12,1.08);
   wall(2.00,0,.12,1.16,1.22);
@@ -195,7 +204,14 @@
   box(6.36,.13,0,.64,.58,1.90,colors.metal);
   box(6.39,.14,2.00,.60,.40,.32,colors.timber);
   box(4.05,1.70,.07,3,.45,.80,colors.timber);
-  box(4.05,1.69,.87,3,.47,.06,"d2a97e");
+  for(let i=0;i<4;i++) {
+    const x=4.05+i*.75;
+    for(const z of [.105,.355,.605]) {
+      box(x+.009,1.687,z,.732,.014,.235,"d6b18a");
+      box(x+.29,1.679,z+.177,.17,.009,.016,"786953");
+    }
+  }
+  box(4.05,1.60,.87,3,.65,.06,"d2a97e");
   for(const x of [4.22,4.92]) for (const y of [3.17,4.55]) box(x,y,0,.08,.08,.71,colors.timber);
   box(4.15,3.10,.71,.90,1.60,.07,"d2a97e");
   for(const [x,y,w,l,backX,backY,backW,backL] of [
@@ -284,6 +300,14 @@
     [390,493],[390,585],[274,675]],72,"28715b",electricidad,1.03);
   points([[30,672],[196,678],[109,129],[277,129],[369,414]],72,"aa4b32",electricidad,1.10,.19);
 
+  // Schematic common route location between window and refrigerator.
+  box(6.25,.124,1.06,.026,.025,1.44,"176789",electricidad);
+  box(5.92,.124,1.06,.35,.025,.026,"176789",electricidad);
+  box(6.25,.124,1.10,.30,.025,.026,"176789",electricidad);
+  box(5.89,.145,1.015,.10,.035,.11,"176789",electricidad);
+  box(6.52,.145,1.045,.10,.035,.11,"176789",electricidad);
+  box(3.17,.145,1.015,.10,.035,.11,"176789",electricidad);
+  box(3.84,.145,1.78,.10,.035,.11,"176789",electricidad);
   route([[56,678],[56,99],[443,99],[443,118]],64,"ab5124",gas,.17);
   route([[273,99],[273,118]],64,"ab5124",gas,.17);
   route([[56,399],[90,399]],64,"ab5124",gas,.17,true);
@@ -302,12 +326,13 @@
     attribute vec3 position, color;
     uniform vec3 right, up, toward;
     uniform float aspect, magnify;
+    uniform vec2 shift;
     varying vec3 paint;
     void main() {
       vec3 p=position-vec3(3.16,5.45,0.88);
       float z=dot(p,toward);
       float w=1.0-z*0.026;
-      gl_Position=vec4(dot(p,right)*magnify/aspect,dot(p,up)*magnify,-z*0.048,w);
+      gl_Position=vec4(vec2(dot(p,right)*magnify/aspect,dot(p,up)*magnify)+shift*w,-z*0.048,w);
       paint=color;
     }`));
   gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`
@@ -318,7 +343,7 @@
   if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   gl.enable(gl.DEPTH_TEST);
-  const uniforms=Object.fromEntries(["right","up","toward","aspect","magnify"].map(n=>[n,gl.getUniformLocation(program,n)]));
+  const uniforms=Object.fromEntries(["right","up","toward","aspect","magnify","shift"].map(n=>[n,gl.getUniformLocation(program,n)]));
   const buffer=gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
   const data=new Float32Array([...shell,...roofs,...electricidad,...gas]);
@@ -331,8 +356,21 @@
   const views={
     interior:[.90,.67,false], frente:[1.57,.29,true], patio:[2.22,.54,false], fondo:[-1.05,.66,true], planta:[1.57,1.56,false]
   };
-  let azimuth=views.interior[0], elevation=views.interior[1], zoom=1, drag=null;
+  let azimuth=views.interior[0], elevation=views.interior[1], zoom=1, shiftX=0, shiftY=0, drag=null;
   const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+  function projectedBounds(aspect,c,s,h,v) {
+    let left=Infinity, right=-Infinity, bottom=Infinity, top=-Infinity;
+    const visibleLength=shell.length+(roofToggle.checked ? roofs.length : 0);
+    for(let i=0;i<visibleLength;i+=6) {
+      const x=data[i]-3.16, y=data[i+1]-5.45, z=data[i+2]-.88;
+      const w=1-(x*c*h+y*s*h+z*v)*.026;
+      const sx=(x*s-y*c)/(aspect*w);
+      const sy=(-x*c*v-y*s*v+z*h)/w;
+      left=Math.min(left,sx); right=Math.max(right,sx);
+      bottom=Math.min(bottom,sy); top=Math.max(top,sy);
+    }
+    return {left,right,bottom,top};
+  }
   function draw() {
     const bounds=canvas.getBoundingClientRect(), ratio=Math.min(window.devicePixelRatio || 1,2);
     if(!bounds.width || !bounds.height) return;
@@ -345,8 +383,12 @@
     gl.uniform3f(uniforms.right,s,-c,0);
     gl.uniform3f(uniforms.up,-c*v,-s*v,h);
     gl.uniform3f(uniforms.toward,c*h,s*h,v);
-    gl.uniform1f(uniforms.aspect,width/height);
-    gl.uniform1f(uniforms.magnify,Math.min(.15,.185*width/height)*zoom);
+    const aspect=width/height;
+    const {left,right,bottom,top}=projectedBounds(aspect,c,s,h,v);
+    const magnify=1.78/Math.max(right-left,top-bottom)*zoom;
+    gl.uniform1f(uniforms.aspect,aspect);
+    gl.uniform2f(uniforms.shift,shiftX-(right+left)*magnify/2,shiftY-(top+bottom)*magnify/2);
+    gl.uniform1f(uniforms.magnify,magnify);
     gl.drawArrays(gl.TRIANGLES,0,(shell.length+(roofToggle.checked?roofs.length:0))/6);
     let start=(shell.length+roofs.length)/6;
     for(const [index,vertices] of [electricidad,gas].entries()) {
@@ -359,22 +401,50 @@
   const select=(chosen)=>presets.forEach(b=>b.setAttribute("aria-pressed",String(b===chosen)));
   for(const button of presets) button.addEventListener("click",()=>{
     const [a,e,visible]=views[button.dataset.view];
-    azimuth=a; elevation=e; roofToggle.checked=visible; zoom=1; select(button); draw();
+    azimuth=a; elevation=e; roofToggle.checked=visible; resetFrame(); select(button); draw();
   });
   for(const button of root.querySelectorAll("[data-turn]")) button.addEventListener("click",()=>{
     azimuth+=Number(button.dataset.turn)*Math.PI/8; select(); draw();
   });
-  function changeZoom(factor){ zoom=clamp(zoom*factor,.55,2.55); draw(); }
+  function resetFrame() { zoom=1; shiftX=0; shiftY=0; }
+  function limitShift() {
+    const limit=zoom>1 ? zoom*.85 : 0;
+    shiftX=clamp(shiftX,-limit,limit);
+    shiftY=clamp(shiftY,-limit,limit);
+  }
+  function changeZoom(factor, anchorX=0, anchorY=0) {
+    const next=clamp(zoom*factor,.55,2.55), ratio=next/zoom;
+    shiftX=anchorX+(shiftX-anchorX)*ratio;
+    shiftY=anchorY+(shiftY-anchorY)*ratio;
+    zoom=next;
+    limitShift();
+    draw();
+  }
+  root.querySelector("[data-fit]").addEventListener("click",()=>{ resetFrame(); draw(); });
   for(const button of root.querySelectorAll("[data-zoom]")) button.addEventListener("click",()=>changeZoom(Number(button.dataset.zoom)));
   roofToggle.addEventListener("change",draw);
   installations.forEach(input=>input.addEventListener("change",draw));
+  const panButton=root.querySelector("[data-pan]");
+  panButton.addEventListener("click",()=>{
+    const active=panButton.getAttribute("aria-pressed")!=="true";
+    panButton.setAttribute("aria-pressed",String(active));
+    canvas.style.cursor=active ? "move" : "";
+  });
   canvas.addEventListener("pointerdown",event=>{
     if(event.button!==0 || drag) return;
-    drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,pan:event.shiftKey || panButton.getAttribute("aria-pressed")==="true"};
     canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener("pointermove",event=>{
     if(drag?.id!==event.pointerId) return;
+    if(drag.pan) {
+      shiftX+=2*(event.clientX-drag.x)/canvas.clientWidth;
+      shiftY-=2*(event.clientY-drag.y)/canvas.clientHeight;
+      limitShift();
+      drag.x=event.clientX; drag.y=event.clientY;
+      draw();
+      return;
+    }
     azimuth-=(event.clientX-drag.x)*.009;
     elevation=clamp(elevation+(event.clientY-drag.y)*.009,.10,1.56);
     drag.x=event.clientX; drag.y=event.clientY;
@@ -383,7 +453,13 @@
   for(const name of ["pointerup","pointercancel","lostpointercapture"]) canvas.addEventListener(name,event=>{
     if(drag?.id===event.pointerId) drag=null;
   });
-  canvas.addEventListener("wheel",event=>{ event.preventDefault(); changeZoom(Math.exp(-clamp(event.deltaY,-150,150)*.002)); },{passive:false});
+  canvas.addEventListener("wheel",event=>{
+    event.preventDefault();
+    const bounds=canvas.getBoundingClientRect();
+    const x=2*(event.clientX-bounds.left)/bounds.width-1;
+    const y=1-2*(event.clientY-bounds.top)/bounds.height;
+    changeZoom(Math.exp(-clamp(event.deltaY,-150,150)*.002),x,y);
+  },{passive:false});
   new ResizeObserver(draw).observe(canvas);
   draw();
 })();
