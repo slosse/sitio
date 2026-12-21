@@ -7,6 +7,16 @@ El [Visor de capas](Visor%20de%20capas.html) es la referencia vigente del proyec
 - **Plano**: activá las capas de arquitectura, electricidad, gas y artefactos, y muebles. Debajo están el [corte frontal de la cocina](Corte%20frontal%20de%20la%20cocina.png) y el [frente de la barra](Frente%20de%20barra%20con%20cajones.png).
 - **Isométrico**: girá y ampliá el modelo. Podés ocultar los techos y los aleros, mostrar las instalaciones y usar **Encuadrar** para volver a ver el conjunto.
 
+## Plano principal
+
+![Plano principal de la reforma con cotas, habitaciones y aberturas](Capas%20del%20plano/Basico.png)
+
+## Frente de la cocina
+
+![Corte frontal acotado de la cocina desde la puerta A hasta la heladera](Corte%20frontal%20de%20la%20cocina.png)
+
+Las alturas del corte parten del **piso terminado**. La mesada y el borde inferior de la ventana quedan a **0,90 m**. La ventana mide **2,00 m de ancho por 1,00 m de alto** y termina a **1,90 m**. Confirmar en obra el vano para el marco y el dintel.
+
 ## Medidas del proyecto
 
 | Elemento | Configuración |
@@ -22,6 +32,27 @@ El [Visor de capas](Visor%20de%20capas.html) es la referencia vigente del proyec
 | Pisos | Porcelanato en Habitación 1, cocina, comedor y el paso de la puerta A. El formato de 60 × 60 cm y el tono claro del visor son de referencia. |
 | Acceso | Arcada de 1,26 m, puerta U sobre la prolongación de I y ventana AA sobre Q. El alero del acceso mide 4,26 × 1,30 m y el alero del fondo tiene una salida de 1,30 m. |
 | Lateral y frente | Pasillo izquierdo de 1,20 m junto a AD. El pilar mide 40 × 40 cm y el portón prevé 3,00 m de paso libre. |
+
+## Para el plomero
+
+| Sector | Ubicación y medidas |
+| --- | --- |
+| Pileta de cocina | Bajo la ventana del fondo, en el módulo de **80 cm** entre las dos mesadas de **80 cm**. Ver el frente para ubicar la grifería respecto del borde inferior de la ventana. |
+| Ducha | En la esquina **O–N**. Medida tomada en obra: **69 × 122 cm**. El tabique **AE** de **10 cm** separa la ducha del lavarropas. La medida relevada de la ducha prevalece sobre su representación esquemática en el visor. |
+| Mampara | Sobre el lateral de **1,22 m** que da al centro del baño. Paño fijo hacia el bidet y corredera hacia **AE**. El centro del bidet queda a **35 cm** de la mampara. El bidet mide **35 cm de ancho**, por lo que quedan **17,5 cm** hasta su borde. |
+| Lavarropas | De carga frontal, en la esquina **G–O**, con el frente hacia el centro del baño. Hay **60 cm libres entre la cara de AE que da al lavarropas y la cara interior de G**. |
+| Lavatorio | Sobre el lado de **G**, de **47 cm de ancho**. Su eje está a **50 cm del borde del lavarropas**. |
+| Bidet e inodoro | Sobre el tramo de **N** entre la ducha y **H**. En el plano, bidet a la izquierda e inodoro a la derecha. |
+
+Relevar el recorrido de agua fría y caliente, las llaves de paso y la conexión a los desagües existentes. Antes de cerrar paredes y pisos, definir en obra los ejes, las alturas de las tomas sanitarias, el punto de descarga de la ducha y del lavarropas, y la ubicación y cota de la conexión cloacal.
+
+## Para el albañil
+
+- **Nivel de referencia**: se prevé elevar el piso terminado **30 cm respecto del piso actual**. Replantear ese nivel antes de fijar umbrales, aberturas, antepecho y mesada. La composición del relleno, contrapiso y carpeta se define en obra.
+- **Aberturas**: verificar cuáles se conservan y deben subir con el nuevo piso. Está previsto adaptar la puerta y la ventana de la Habitación 1 y la puerta del frente, y reemplazar la ventana del fondo de la cocina.
+- **Baño**: la cadena medida desde la cara interior de **N** hasta la de **G** es **1,22 m de ducha + 0,10 m de tabique AE + 0,60 m para el lavarropas = 1,92 m**. Coordinar revestimientos, impermeabilización y desagüe antes de fijar la cota final de la mampara.
+- **Techos**: la cocina tiene **2,50 m** al fondo. En Habitación 2, el techo baja de **3,15 m al fondo a 2,50 m al frente**, con **65 cm de caída en 5,00 m**. Confirmar apoyos y remates en obra.
+- **Pisos**: el mismo porcelanato va en Habitación 1, cocina, comedor y el paso junto a la puerta A. Las terminaciones del baño, la Habitación 2 y el patio quedan por definir.
 
 ## Instalaciones
 
